@@ -1,0 +1,107 @@
+<%-include ("partials/header.ejs")%>
+<%- include("partials/subscribe-modal.ejs") %>
+<!-- Rólunk rész -->
+<div class="p-4 p-md-5 m-4 rounded text-body-emphasis bg-body-secondary"> 
+    <div class="col-lg-8 px-5 bg-blur"> 
+        <h1 class="display-4 fst-italic">Rólunk</h1> 
+        <p class="lead my-3">Friss, házias és egyszerű receptek tára, amiket bárki elkészíthet. Célunk, hogy megosszuk a kedvenceinket és inspirációt adjunk a mindennapokra.</p> 
+    </div> 
+</div>
+<!-- Kiemelt receptek -->
+<div class="row mb-2 m-4"> 
+    <div class="col-md-6"> 
+        <% recipes.forEach(recipe => { %>
+        <div class="row g-0 border rounded overflow-hidden flex-md-row mb-4 shadow-sm h-md-250 position-relative"> 
+            <div class="col p-4 d-flex flex-column position-static"> 
+                <h3 class="mb-0"><%= recipe.title %></h3> 
+                <div class="mb-1 text-body-secondary"><%= recipe.date %></div> 
+                <p class="card-text mb-auto"><%= truncateText(recipe.description, 140) + "..." %></p> 
+                <a href="/recipe" class="icon-link gap-1 icon-link-hover stretched-link">Olvasd tovább
+                    <svg class="bi" aria-hidden="true">
+                        <use xlink:href="#chevron-right"></use>
+                    </svg> 
+                </a> 
+            </div> 
+            <div class="col-auto d-none d-lg-block"> 
+                <% if (recipe.imgPath) { %>
+                <img src="<%= recipe.imgPath %>" class="img-fluid rounded-start" width="200" height="250" style="object-fit: cover;">
+                <% } else { %>
+                <svg aria-label="Placeholder: Thumbnail" class="bd-placeholder-img " height="250" preserveAspectRatio="xMidYMid slice" role="img" width="200" xmlns="http://www.w3.org/2000/svg">
+                    <title>Placeholder</title>
+                    <rect width="100%" height="100%" fill="#55595c"></rect>
+                    <text x="50%" y="50%" fill="#eceeef" dy=".3em">Thumbnail</text>
+                </svg> 
+                <% } %>
+            </div> 
+        </div> 
+        <% }); %>
+    </div> 
+</div> 
+
+<!-- Cikkek -->
+<div class="row g-5 m-0" id="articles"> 
+    <div class="col-md-12 bg-green p-4"> 
+        <h3 class="pb-4 mb-4 fst-italic border-bottom">Cikkek</h3> 
+        <article class="blog-post"> 
+            <h2 class="display-5 link-body-emphasis mb-1">Tippek a tökéletes kovászos uborkához</h2> 
+            <p class="blog-post-meta"><a href="#"></a></p> <p>A nyári hőség és a friss uborka találkozásából születik meg az egyik legnépszerűbb magyar savanyúság: a kovászos uborka. Sokan emlékeznek gyerekkorukból a konyhaablakban napoztatott üvegekre, melyekben a zöld uborkák lassan aranyszínű lében értek roppanós finomsággá. De vajon mi kell ahhoz, hogy otthon is tökéletesen sikerüljön?</p> 
+            <blockquote> 
+            <p><strong>1. Friss, kemény uborka</strong></p> 
+            </blockquote> 
+            <p>A jó kovászos uborka alapja maga az uborka. Válassz kisebb méretű, egyforma vastagságú darabokat, lehetőleg frissen szedve. A túl nagy vagy már puha uborka nem kovászolódik jól, könnyen szottyos lehet a végeredmény.</p> 
+            <p><strong>2. Természetes kovász – kenyér vagy krumpli</strong></p> 
+            </blockquote> 
+            <p>Hagyományosan egy darab száraz, kovászos kenyér kerül az üveg tetejére, amely beindítja az erjedést. Ha gluténmentesen készítenél, használhatsz helyette főtt burgonyát is – bár kicsit más ízvilágot ad, a fermentáció ugyanúgy működik.</p> 
+            <p><strong>3. Fűszerek, amik elengedhetetlenek</strong></p> 
+            </blockquote> 
+            <p>A klasszikus ízekhez szükséged lesz kaporra – lehetőleg frissre –, fokhagymára, és ízlés szerint borsra vagy mustármagra. Ezek adják meg azt a karakteres, nyári-savanykás ízt, amit annyira szeretünk.</p> 
+            <p><strong>4. Sós víz – a fermentálás alapja</strong></p> 
+            </blockquote> 
+            <p>Fontos az arány: 1 liter vízhez nagyjából 1 evőkanál sót adj. A só tartósít, és biztosítja a megfelelő környezetet a jótékony baktériumoknak.</p> 
+            <p><strong>5. Napfény és türelem</strong></p> 
+            </blockquote> 
+            <p>A kovászos uborka nem hűtőbe való étel – legalábbis az érési szakaszban nem. Állítsd az üveget napos helyre (pl. ablakpárkányra), és hagyd, hogy 2–4 nap alatt megérjen. Ha túl meleg van, gyorsabban elkészül, ha hűvösebb az idő, lehet, hogy több időre lesz szükség.</p> 
+            <p><strong>6. Mikor van kész?</strong></p> 
+            </blockquote> 
+            <p>Akkor jó, ha az uborkák elveszítik élénkzöld színüket, és kellemesen savanykás illatuk lesz. Roppanósnak kell maradniuk, nem puhának!</p> 
+            <p><strong>Tipp:</strong></p> 
+            </blockquote> 
+            <p>Ha elkészült, vedd ki a kenyeret, és az uborkákat tedd át egy jól zárható edénybe a lével együtt, majd tárold hűtőben. Így tovább elállnak, és megőrzik roppanósságukat.</p> 
+            </blockquote> 
+            <p>A tökéletes kovászos uborka elkészítése nem ördöngösség, csupán egy kis odafigyelést, jó alapanyagokat és néhány napnyi napsütést igényel. Egy tál jóféle pörkölthöz, grillhús mellé vagy akár magában is remek nyári csemege!</p> 
+        </article> 
+        
+        <nav class="blog-pagination" aria-label="Pagination"> 
+            <a class="btn btn-primary" href="#">Korábbi</a> 
+            <a class="btn btn-secondary" aria-disabled="true">Újabb</a> 
+        </nav> 
+    </div> 
+</div>
+<!-- Kapcsolat -->
+<div class="container col-xxl-12 px-4 py-5 m-8" id="contact-us">
+    <div class="row flex-lg-row-reverse align-items-center g-5 py-5">
+        <div class="col-12 col-sm-8 col-lg-6">
+            <img src="/images/pexels-blue-bird-7242744.jpg" class="d-block mx-lg-auto img-fluid rounded" alt="Bootstrap Themes" width="700" style="max-height: 500px; width: auto;" loading="lazy">
+        </div>
+        <div class="col-lg-6">
+            <h1 class="display-5 fw-bold lh-1 mb-3">Lépj velünk kapcsolatba!</h1>
+            <div class="mb-3">
+                <label for="exampleFormControlInput1" class="form-label">Név</label>
+                <input type="email" class="form-control" id="exampleFormControlInput1" placeholder="Név">
+            </div>
+            
+            <div class="mb-3">
+                <label for="exampleFormControlInput1" class="form-label">Email cím</label>
+                <input type="email" class="form-control" id="exampleFormControlInput1" placeholder="name@example.com">
+            </div>
+
+            <div class="mb-3">
+                <label for="exampleFormControlTextarea1" class="form-label">Üzenet</label>
+                <textarea class="form-control" id="exampleFormControlTextarea1" rows="3"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Elküldés</button>
+        </div>
+    </div>
+</div> 
+  
+<%-include ("partials/footer.ejs")%>

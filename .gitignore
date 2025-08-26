@@ -1,0 +1,8 @@
+# Node modules mappa kizárása
+node_modules/
+
+# log fájlok kizárása
+*.log
+
+# Egyéb rendszerfájlok kizárása
+.DS_Store

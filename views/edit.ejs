@@ -1,0 +1,20 @@
+<%- include("partials/header.ejs") %>
+<%- include("partials/subscribe-modal.ejs") %>
+
+<div class="container mt-4">
+  <h2>Recept szerkesztése</h2>
+  <form action="/edit/<%= recipe.id %>" method="POST">
+    <div class="mb-3">
+      <label for="title" class="form-label">Cím</label>
+      <input type="text" class="form-control" id="title" name="title" value="<%= recipe.title %>" required>
+    </div>
+    <div class="mb-3">
+      <label for="description" class="form-label">Leírás</label>
+      <textarea class="form-control" id="description" name="description" rows="5" required><%= recipe.description %></textarea>
+    </div>
+    <button type="submit" class="btn btn-primary">Mentés</button>
+    <a href="/" class="btn btn-secondary ms-2">Mégse</a>
+  </form>
+</div>
+
+<%- include("partials/footer.ejs") %>

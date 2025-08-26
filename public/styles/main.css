@@ -1,0 +1,126 @@
+:root {
+    --primary-text-color: rgb(79, 77, 75);
+    --hover-text-color: white;
+
+    --primary-background-color: white;
+    --secondary-background-color: rgb(147 176 147);
+
+    --hover-background-color: rgb(173, 201, 173);
+}
+
+* {
+    box-sizing: border-box;
+    padding: 0;
+    margin: 0;
+}
+
+body {
+    background-color: var(--primary-background-color);
+    color: var(--primary-text-color);
+    overflow-x: hidden;
+}
+
+.bg-body-secondary {
+    background-image: url(../images/pexels-ella-olsson-572949-1640772.jpg);
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+
+.bg-blur {
+    padding: 15px;
+    background-color: rgba(255, 255, 255, 0.844);
+    backdrop-filter: blur(2px);   
+    border-radius: 8px;
+}
+
+.bg-body-tertiary {
+    background-color: var(--secondary-background-color) !important;
+}
+
+.nav-link {
+    color: var(--hover-text-color) !important;
+}
+
+.nav-link:hover {
+    color: #62594f !important;
+}
+
+.btn {
+    border-color: var(--secondary-background-color);
+    color: var(--secondary-background-color);
+}
+
+.btn:hover {
+    background-color: var(--hover-background-color) !important;
+    color: var(--hover-text-color) !important;
+}
+
+.btn-outline-primary {
+    background-color: aliceblue;
+    border: aliceblue;
+}
+
+.btn-outline-primary:hover {
+    background-color: #62594f !important;
+}
+
+.btn-outline-secondary {
+    border: #62594f !important;
+    color: #62594f !important;
+}
+
+.btn-secondary {
+    background-color: #7d7975;
+}
+
+.bg-green {
+    background-color: var(--secondary-background-color) !important;
+}
+
+.icon-link {
+    color: rgb(147 176 147);
+    text-decoration-color: rgb(147, 176, 147);
+}
+
+.icon-link:hover {
+    color: rgb(118, 145, 118);
+    text-decoration-color: rgb(118, 145, 118);
+}
+
+.btn-holder {
+    display: flex;
+    justify-content: flex-end;
+    gap: 7px;
+}
+
+.e-btn, .d-btn {
+    border-radius: 8px;
+    padding: 6px 12px;
+    margin: 5px;
+    background-color: rgb(147 176 147);
+    border: none;
+}
+
+.btn:hover {
+    background-color: rgb(118, 145, 118);
+    border-color: rgb(147 176 147);
+}
+
+.btn-primary {
+    background-color: rgb(147 176 147);
+    color: rgb(255, 255, 255);
+    border: 1px solid white;
+}
+
+.btn-primary:hover {
+    background-color: rgb(63, 83, 63);
+    color: rgb(255, 255, 255);
+    border-color: rgb(147 176 147);
+}
+
+.form-signin {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
